@@ -1,4 +1,4 @@
-name: Deploy RouteSure to GitHub Pages
+name: Deploy portfolio prototypes to GitHub Pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "routesure/**"
+      - "tripmore/**"
       - "index.html"
       - ".github/workflows/deploy-routesure.yml"
   workflow_dispatch:
@@ -37,9 +38,10 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p _site/routesure
+          mkdir -p _site/routesure _site/tripmore
           cp index.html _site/index.html
           cp routesure/index.html _site/routesure/index.html
+          cp tripmore/index.html _site/tripmore/index.html
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
